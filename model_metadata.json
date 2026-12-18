@@ -1,0 +1,66 @@
+{
+  "features_A": [
+    "age",
+    "anaemia",
+    "creatinine_phosphokinase",
+    "diabetes",
+    "ejection_fraction",
+    "high_blood_pressure",
+    "platelets",
+    "serum_creatinine",
+    "serum_sodium",
+    "sex",
+    "smoking",
+    "time"
+  ],
+  "features_B": [
+    "age",
+    "anaemia",
+    "creatinine_phosphokinase",
+    "diabetes",
+    "ejection_fraction",
+    "high_blood_pressure",
+    "platelets",
+    "serum_creatinine",
+    "serum_sodium",
+    "sex",
+    "smoking"
+  ],
+  "model_A": "Gradient Boosting",
+  "model_B": "Random Forest",
+  "threshold_A": 0.15,
+  "threshold_B": 0.3,
+  "default_threshold": 0.5,
+  "target": "DEATH_EVENT (1 = meninggal selama pemantauan)",
+  "trained_on": "Train saja (209 pasien), seed 42",
+  "test_metrics_A_thr0.5": {
+    "Accuracy": 0.8444,
+    "Precision": 0.7692,
+    "Recall": 0.7143,
+    "Macro_F1": 0.8148,
+    "ROC_AUC": 0.8479
+  },
+  "test_metrics_B_thr0.5": {
+    "Accuracy": 0.7111,
+    "Precision": 0.5333,
+    "Recall": 0.5714,
+    "Macro_F1": 0.6693,
+    "ROC_AUC": 0.7581
+  },
+  "test_metrics_B_thr0.30_F2": {
+    "Accuracy": 0.6667,
+    "Precision": 0.4783,
+    "Recall": 0.7857,
+    "Macro_F1": 0.6558,
+    "ROC_AUC": 0.7581
+  },
+  "recommended": "model_B (tanpa `time`) untuk prediksi saat pasien masuk; model_A hanya untuk analisis retrospektif",
+  "environment": {
+    "python": "3.13.18",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "joblib": "1.6.0"
+  },
+  "catatan": "Alat bantu screening, bukan diagnosis. Wajib `from hf_features import add_fe` sebelum joblib.load."
+}
